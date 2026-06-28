@@ -1,0 +1,84 @@
+import { motion } from "framer-motion";
+import {
+  BadgeCheck,
+  BrushCleaning,
+  Globe,
+  TrendingUp,
+  PenTool,
+  UtensilsCrossed,
+} from "lucide-react";
+import ServiceCard from "./ServiceCard";
+
+const services = [
+  {
+    icon: BadgeCheck,
+    title: "Social Media Marketing",
+    description: "Strategy-led social campaigns that build awareness, engagement, and conversion momentum.",
+  },
+  {
+    icon: BrushCleaning,
+    title: "Branding",
+    description: "Visual identity and brand systems crafted for premium positioning and lasting recognition.",
+  },
+  {
+    icon: Globe,
+    title: "Website Development",
+    description: "High-performance websites designed to convert visitors into loyal customers.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Performance Marketing",
+    description: "Data-driven growth campaigns tuned for efficient acquisition and high ROI.",
+  },
+  {
+    icon: PenTool,
+    title: "Content Creation",
+    description: "Compelling content that tells your story, elevates your brand, and drives action.",
+  },
+  {
+    icon: UtensilsCrossed,
+    title: "Hospitality Marketing",
+    description: "Specialized marketing systems for hospitality brands that need memorable digital presence.",
+  },
+];
+
+export default function Services() {
+  return (
+    <section id="services" className="relative overflow-hidden bg-[#080808] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.14),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.05),_transparent_24%)]" />
+
+      <div className="relative mx-auto max-w-7xl">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7 }}
+          className="max-w-3xl"
+        >
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-red-500">
+            Services
+          </p>
+          <h2 className="mt-4 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-[3.25rem]">
+            Everything Your Brand Needs To Grow
+          </h2>
+          <p className="mt-6 text-base leading-8 text-gray-300 sm:text-lg">
+            From strategy to storytelling and conversion-focused execution, we build the
+            full digital engine behind premium brands.
+          </p>
+        </motion.div>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {services.map((service, index) => (
+            <ServiceCard
+              key={service.title}
+              icon={service.icon}
+              title={service.title}
+              description={service.description}
+              index={index}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
