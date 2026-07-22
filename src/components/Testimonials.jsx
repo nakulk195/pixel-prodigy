@@ -5,7 +5,7 @@ import TestimonialCarousel from "./TestimonialCarousel";
 
 export default function Testimonials({ ctaLabel, ctaHref = "/case-studies" }) {
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-[#080808] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="testimonials" className="relative overflow-hidden bg-[#080808] px-6 py-20 md:px-10 md:py-24 xl:px-24 xl:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.18),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.06),_transparent_24%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.03)_0%,transparent_30%,transparent_70%,rgba(255,255,255,0.025)_100%)]" />
 
@@ -40,7 +40,7 @@ export default function Testimonials({ ctaLabel, ctaHref = "/case-studies" }) {
           >
             <Link
               to={ctaHref}
-              className="rounded-full border border-white/15 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/15 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
             >
               {ctaLabel}
             </Link>

@@ -4,7 +4,7 @@ import ProcessCard from "./ProcessCard";
 
 export default function Process() {
   return (
-    <section id="process" className="relative overflow-hidden bg-[#080808] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="process" className="relative overflow-hidden bg-[#080808] px-6 py-20 md:px-10 md:py-24 xl:px-24 xl:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.16),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.05),_transparent_24%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.03)_0%,transparent_30%,transparent_70%,rgba(255,255,255,0.025)_100%)]" />
 
@@ -36,7 +36,7 @@ export default function Process() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-6 lg:hidden md:grid-cols-2">
+        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:hidden">
           {processSteps.map((step, index) => (
             <ProcessCard key={step.id} step={step} index={index} />
           ))}
@@ -54,10 +54,10 @@ export default function Process() {
             <p className="mt-2 text-sm text-gray-300">Let’s build a smarter, stronger digital presence together.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <button className="rounded-full bg-linear-to-r from-red-500 via-red-600 to-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(239,68,68,0.28)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(239,68,68,0.35)]">
+            <button className="min-h-12 rounded-full bg-linear-to-r from-red-500 via-red-600 to-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(239,68,68,0.28)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(239,68,68,0.35)]">
               Let&apos;s Talk
             </button>
-            <button className="rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black">
+            <button className="min-h-12 rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black">
               View Portfolio
             </button>
           </div>

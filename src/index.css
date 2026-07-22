@@ -8,7 +8,7 @@ body,
   width: 100%;
   min-height: 100%;
   font-family: "Inter", sans-serif;
-  background: #ffffff;
+  background: #080808;
 }
 
 * {
@@ -17,4 +17,24 @@ body,
 
 body {
   overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+button,
+a {
+  touch-action: manipulation;
 }

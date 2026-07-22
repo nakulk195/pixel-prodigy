@@ -5,7 +5,7 @@ import FounderBadge from "./FounderBadge";
 
 export default function Founder() {
   return (
-    <section id="founder" className="relative overflow-hidden bg-[#080808] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="founder" className="relative overflow-hidden bg-[#080808] px-6 py-20 md:px-10 md:py-24 xl:px-24 xl:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.16),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.05),_transparent_24%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.03)_0%,transparent_30%,transparent_70%,rgba(255,255,255,0.025)_100%)]" />
 
@@ -24,7 +24,7 @@ export default function Founder() {
               alt={founder.name}
               loading="lazy"
               decoding="async"
-              className="h-[520px] w-full rounded-[1.5rem] object-cover object-center transition duration-500 hover:scale-105"
+              className="h-[360px] w-full rounded-[1.5rem] object-cover object-center transition duration-500 hover:scale-105 sm:h-[460px] lg:h-[520px]"
             />
           </div>
         </motion.div>

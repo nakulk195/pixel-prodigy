@@ -8,7 +8,7 @@ export default function Clients({ showClients = true, showIndustries = true }) {
   const marqueeClients = [...clients, ...clients];
 
   return (
-    <section id="clients" className="relative overflow-hidden bg-[#080808] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="clients" className="relative overflow-hidden bg-[#080808] px-6 py-20 md:px-10 md:py-24 xl:px-24 xl:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.16),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.05),_transparent_24%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.03)_0%,transparent_30%,transparent_70%,rgba(255,255,255,0.025)_100%)]" />
 
@@ -69,7 +69,7 @@ export default function Clients({ showClients = true, showIndustries = true }) {
               </p>
             </motion.div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {industries.map((industry, index) => (
                 <IndustryCard key={industry.id} industry={industry} index={index} />
               ))}

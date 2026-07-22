@@ -10,7 +10,7 @@ export default function PortfolioCard({ project, onOpen }) {
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: 0.45 }}
       whileHover={{ y: -8, scale: 1.01 }}
-      className="group mb-6 break-inside-avoid overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         {project.image ? (
@@ -37,7 +37,7 @@ export default function PortfolioCard({ project, onOpen }) {
         </div>
       </div>
 
-      <div className="p-5">
+      <div className="flex flex-1 flex-col p-5">
         <p className="text-sm leading-7 text-gray-300">{project.description}</p>
 
         <div className="mt-5 grid gap-3 rounded-[1.25rem] border border-white/10 bg-black/20 p-4">
@@ -59,12 +59,12 @@ export default function PortfolioCard({ project, onOpen }) {
           ))}
         </div>
 
-        <div className="mt-5 flex items-center justify-between">
+        <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-sm font-medium text-red-400">View Case Study</span>
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={() => onOpen(project)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
           >
             Open
             <ArrowUpRight size={16} />

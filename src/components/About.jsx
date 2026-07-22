@@ -32,7 +32,7 @@ const stats = [
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-[#080808] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="about" className="relative overflow-hidden bg-[#080808] px-6 py-20 md:px-10 md:py-24 xl:px-24 xl:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.16),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.05),_transparent_24%)]" />
 
       <div className="relative mx-auto max-w-7xl">
@@ -44,7 +44,7 @@ export default function About() {
           className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start"
         >
           <div className="relative flex justify-center lg:justify-start">
-            <div className="relative mx-auto w-full max-w-[520px] min-h-[620px] overflow-visible rounded-[3rem] border border-white/10 bg-[#09090b]/80 p-5 shadow-[0_40px_120px_rgba(239,68,68,0.18)] backdrop-blur-xl sm:p-6 lg:p-8">
+            <div className="relative mx-auto min-h-[480px] w-full max-w-[520px] overflow-visible rounded-[2rem] border border-white/10 bg-[#09090b]/80 p-5 shadow-[0_40px_120px_rgba(239,68,68,0.18)] backdrop-blur-xl sm:min-h-[620px] sm:rounded-[3rem] sm:p-6 lg:p-8">
               <div className="absolute inset-0 rounded-[3rem] border border-red-500/10 bg-red-500/5 opacity-10 blur-xl" />
               <div className="absolute -left-6 -top-6 h-28 w-28 rounded-full bg-red-500/10 blur-3xl" />
               <div className="absolute -right-6 bottom-10 h-32 w-32 rounded-full bg-white/5 blur-2xl" />
@@ -101,7 +101,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.8, delay: 0.25 }}
-                className="absolute right-4 top-4 z-30 h-[220px] w-[220px] rounded-xl border border-white/15 bg-black/70 p-4 shadow-[0_25px_80px_rgba(0,0,0,0.28)] backdrop-blur-2xl"
+                className="absolute right-4 top-4 z-30 h-[150px] w-[150px] rounded-xl border border-white/15 bg-black/70 p-4 shadow-[0_25px_80px_rgba(0,0,0,0.28)] backdrop-blur-2xl sm:h-[220px] sm:w-[220px]"
               >
                 <div className="text-red-300">★★★★★</div>
                 <div className="mt-3 text-3xl font-black text-white">150+</div>
@@ -155,7 +155,7 @@ export default function About() {
               </button>
             </motion.div>
 
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {features.map((feature) => (
                 <FeatureCard
                   key={feature.title}

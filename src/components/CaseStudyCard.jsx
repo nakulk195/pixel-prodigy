@@ -9,7 +9,7 @@ export default function CaseStudyCard({ study, onOpen }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6 }}
       whileHover={{ y: -8, scale: 1.01 }}
-      className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         {study.coverImage ? (
@@ -36,7 +36,7 @@ export default function CaseStudyCard({ study, onOpen }) {
         </div>
       </div>
 
-      <div className="p-6">
+      <div className="flex flex-1 flex-col p-6">
         <p className="text-sm leading-7 text-gray-300">{study.summary}</p>
 
         <div className="mt-5 grid gap-3 rounded-[1.25rem] border border-white/10 bg-black/20 p-4 sm:grid-cols-2">
@@ -61,12 +61,12 @@ export default function CaseStudyCard({ study, onOpen }) {
           ))}
         </div>
 
-        <div className="mt-5 flex items-center justify-between">
+        <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-sm font-medium text-red-400">View Growth Story</span>
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={() => onOpen(study)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
           >
             Read
             <ArrowUpRight size={16} />

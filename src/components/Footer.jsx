@@ -38,7 +38,7 @@ const scrollToTop = () => {
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_55%),linear-gradient(135deg,_#060606_0%,_#0f0f0f_100%)] px-4 py-16 text-white sm:px-6 lg:px-8">
+    <footer className="relative border-t border-white/10 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_55%),linear-gradient(135deg,_#060606_0%,_#0f0f0f_100%)] px-6 py-16 text-white md:px-10 xl:px-24">
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

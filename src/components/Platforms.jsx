@@ -13,7 +13,7 @@ const categories = [
 
 export default function Platforms() {
   return (
-    <section id="platforms" className="relative overflow-hidden bg-[#080808] px-4 py-16 sm:px-6 lg:px-8">
+    <section id="platforms" className="relative overflow-hidden bg-[#080808] px-6 py-16 md:px-10 xl:px-24">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(239,68,68,0.18),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(248,113,113,0.12),transparent_20%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.03)_0%,transparent_26%,transparent_74%,rgba(255,255,255,0.02)_100%)]" />
       <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.05),rgba(255,255,255,0.05)_1px,transparent_1px,transparent_24px),repeating-linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.04)_1px,transparent_1px,transparent_24px)] opacity-10" />
