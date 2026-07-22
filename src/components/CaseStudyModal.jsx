@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { Check, Clock, Quote, Star, X } from "lucide-react";
 
 export default function CaseStudyModal({ isOpen, study, onClose }) {
   if (!study) return null;
@@ -20,7 +20,7 @@ export default function CaseStudyModal({ isOpen, study, onClose }) {
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             transition={{ duration: 0.3 }}
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c0c0c] shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
+            className="relative max-h-[90vh] w-full max-w-6xl overflow-y-auto rounded-[2rem] border border-white/10 bg-[#0c0c0c] shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
           >
             <button
               onClick={onClose}
@@ -30,9 +30,9 @@ export default function CaseStudyModal({ isOpen, study, onClose }) {
             </button>
 
             <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="min-h-[280px] bg-[#111]">
+              <div className="min-h-[330px] bg-[#111]">
                 {study.coverImage ? (
-                  <img src={study.coverImage} alt={study.title} className="h-full w-full object-cover" />
+                  <img src={study.coverImage} alt={study.title} decoding="async" className="h-full w-full object-cover" />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#171717] to-[#0d0d0d] text-sm text-gray-400">
                     Placeholder Image
@@ -47,34 +47,74 @@ export default function CaseStudyModal({ isOpen, study, onClose }) {
                 <h3 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
                   {study.title}
                 </h3>
+                <p className="mt-4 text-lg font-semibold text-red-300">{study.results?.[0]}</p>
 
                 <div className="mt-6 space-y-4 text-sm leading-7 text-gray-300">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-gray-400">Challenge</p>
-                    <p className="mt-1">{study.summary}</p>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.25em] text-gray-400">Client</p>
+                      <p className="mt-1 text-base text-white">{study.client}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.25em] text-gray-400">Timeline</p>
+                      <p className="mt-1 flex items-center gap-2 text-base text-white">
+                        <Clock className="h-4 w-4 text-red-300" />
+                        {study.timeline}
+                      </p>
+                    </div>
                   </div>
 
                   <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-gray-400">Strategy</p>
-                    <p className="mt-1">A premium positioning approach centered on story, clarity, and measurable growth.</p>
-                  </div>
-
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-gray-400">Execution</p>
-                    <p className="mt-1">Built with a blend of creative systems, content strategy, and conversion-focused rollout.</p>
-                  </div>
-
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-gray-400">Results</p>
+                    <p className="text-xs uppercase tracking-[0.25em] text-gray-400">Services Used</p>
                     <div className="mt-2 flex flex-wrap gap-2">
-                      {study.results?.map((result) => (
-                        <span key={result} className="rounded-full border border-red-400/20 bg-red-500/10 px-3 py-1.5 text-sm text-red-200">
-                          {result}
+                      {study.services?.map((service) => (
+                        <span key={service} className="rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1.5 text-sm text-red-200">
+                          {service}
                         </span>
                       ))}
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <div className="grid gap-6 border-t border-white/10 p-6 sm:p-8 lg:grid-cols-3 lg:p-10">
+              {[
+                ["Challenge", study.challenge],
+                ["Strategy", study.strategy],
+                ["Execution", study.execution],
+              ].map(([title, copy]) => (
+                <div key={title} className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-red-300">{title}</p>
+                  <p className="mt-4 text-sm leading-7 text-gray-300">{copy}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid gap-6 border-t border-white/10 p-6 sm:p-8 lg:grid-cols-[0.95fr_1.05fr] lg:p-10">
+              <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-red-300">Results</p>
+                <div className="mt-4 grid gap-3">
+                  {study.results?.map((result) => (
+                    <div key={result} className="flex items-center gap-3 text-sm text-gray-300">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-500/15 text-red-300">
+                        <Check size={12} />
+                      </span>
+                      {result}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-[1.5rem] border border-red-500/20 bg-red-500/10 p-5">
+                <div className="flex gap-1 text-red-300">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star key={star} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <Quote className="mt-5 h-6 w-6 text-red-300" />
+                <p className="mt-4 text-lg leading-8 text-white">{study.testimonial}</p>
+                <p className="mt-4 text-sm font-semibold text-red-200">{study.client}</p>
               </div>
             </div>
           </motion.div>

@@ -4,7 +4,7 @@ import industries from "../data/industries";
 import ClientLogo from "./ClientLogo";
 import IndustryCard from "./IndustryCard";
 
-export default function Clients() {
+export default function Clients({ showClients = true, showIndustries = true }) {
   const marqueeClients = [...clients, ...clients];
 
   return (
@@ -31,47 +31,51 @@ export default function Clients() {
           </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mt-16 overflow-hidden rounded-[2rem] border border-white/10 bg-white/6 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:p-6"
-        >
-          <div className="marquee-group relative flex overflow-hidden">
-            <div className="marquee-track flex w-max items-center gap-4 py-2">
-              {marqueeClients.map((client, index) => (
-                <ClientLogo key={`${client.id}-${index}`} client={client} />
+        {showClients && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-16 overflow-hidden rounded-[2rem] border border-white/10 bg-white/6 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:p-6"
+          >
+            <div className="marquee-group relative flex overflow-hidden">
+              <div className="marquee-track flex w-max items-center gap-4 py-2">
+                {marqueeClients.map((client, index) => (
+                  <ClientLogo key={`${client.id}-${index}`} client={client} />
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {showIndustries && (
+          <div className={showClients ? "mt-20" : "mt-14"}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.12 }}
+              className="max-w-2xl"
+            >
+              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-red-500">
+                Industries We Serve
+              </p>
+              <h3 className="mt-3 text-3xl font-black text-white sm:text-4xl">
+                Premium strategy for brands that want to stand apart.
+              </h3>
+              <p className="mt-4 text-base leading-8 text-gray-300">
+                Each engagement is shaped around the reality of the sector, whether that means hospitality launches, luxury storytelling, or trust-led growth.
+              </p>
+            </motion.div>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+              {industries.map((industry, index) => (
+                <IndustryCard key={industry.id} industry={industry} index={index} />
               ))}
             </div>
           </div>
-        </motion.div>
-
-        <div className="mt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.12 }}
-            className="max-w-2xl"
-          >
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-red-500">
-              Industries We Serve
-            </p>
-            <h3 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-              Premium strategy for brands that want to stand apart.
-            </h3>
-            <p className="mt-4 text-base leading-8 text-gray-300">
-              Each engagement is shaped around the reality of the sector, whether that means hospitality launches, luxury storytelling, or trust-led growth.
-            </p>
-          </motion.div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
-            {industries.map((industry, index) => (
-              <IndustryCard key={industry.id} industry={industry} index={index} />
-            ))}
-          </div>
-        </div>
+        )}
       </div>
 
       <style>{`

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowUp, AtSign } from "lucide-react";
 import footerData from "../data/footer";
 import logo from "../assets/logos/pixel-prodigy-logo.png";
@@ -49,7 +50,7 @@ export default function Footer() {
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.7fr_0.7fr_0.9fr]">
             <div className="space-y-5">
               <div className="flex items-center gap-3">
-                <img src={logo} alt="Pixel Prodigy logo" className="h-11 w-11 rounded-full object-cover" />
+                <img src={logo} alt="Pixel Prodigy logo" loading="lazy" decoding="async" className="h-11 w-11 rounded-full object-cover" />
                 <div>
                   <p className="text-lg font-semibold tracking-[0.2em] text-white">PIXEL PRODIGY</p>
                   <p className="text-xs uppercase tracking-[0.35em] text-zinc-400">Digital Studio</p>
@@ -82,9 +83,9 @@ export default function Footer() {
               <ul className="space-y-3 text-sm text-zinc-300">
                 {footerData.quickLinks.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="transition hover:text-cyan-300">
+                    <Link to={link.href} className="transition hover:text-cyan-300">
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -20,13 +20,13 @@ export default function CaseStudies() {
           className="mx-auto max-w-3xl text-center"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-red-500">
-            Case Studies
+            Featured Success Stories
           </p>
           <h2 className="mt-4 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-[3.25rem]">
-            Real Results. Real Growth.
+            A closer look at the strategies behind the growth.
           </h2>
           <p className="mt-6 text-base leading-8 text-gray-300 sm:text-lg">
-            A closer look at the strategy, execution, and outcomes behind premium brand growth.
+            Each case study breaks down the challenge, strategy, execution, and measurable results behind a Pixel Prodigy engagement.
           </p>
         </motion.div>
 

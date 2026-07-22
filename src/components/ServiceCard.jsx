@@ -1,7 +1,15 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 
-export default function ServiceCard({ icon: Icon, title, description, index }) {
+export default function ServiceCard({
+  icon: Icon,
+  title,
+  description,
+  deliverables = [],
+  platforms,
+  outcome,
+  index,
+}) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -20,6 +28,40 @@ export default function ServiceCard({ icon: Icon, title, description, index }) {
 
         <h3 className="text-xl font-semibold text-white">{title}</h3>
         <p className="mt-3 flex-1 text-sm leading-7 text-gray-300">{description}</p>
+
+        {deliverables.length > 0 && (
+          <div className="mt-5 space-y-2">
+            {deliverables.map((deliverable) => (
+              <div key={deliverable} className="flex items-start gap-2 text-sm text-gray-300">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-300">
+                  <Check size={12} />
+                </span>
+                <span>{deliverable}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {(platforms || outcome) && (
+          <div className="mt-5 space-y-3 rounded-[1.25rem] border border-white/10 bg-black/20 p-4">
+            {platforms && (
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-red-300">
+                  Platforms
+                </p>
+                <p className="mt-2 text-sm leading-6 text-gray-300">{platforms}</p>
+              </div>
+            )}
+            {outcome && (
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-red-300">
+                  Outcome
+                </p>
+                <p className="mt-2 text-sm leading-6 text-gray-300">{outcome}</p>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="mt-6 flex items-center justify-between">
           <span className="text-sm font-medium text-red-400">Explore service</span>

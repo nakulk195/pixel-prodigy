@@ -22,6 +22,8 @@ export default function Founder() {
             <img
               src={founder.image}
               alt={founder.name}
+              loading="lazy"
+              decoding="async"
               className="h-[520px] w-full rounded-[1.5rem] object-cover object-center transition duration-500 hover:scale-105"
             />
           </div>

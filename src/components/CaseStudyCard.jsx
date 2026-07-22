@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight, Clock } from "lucide-react";
 
 export default function CaseStudyCard({ study, onOpen }) {
   return (
@@ -15,6 +16,8 @@ export default function CaseStudyCard({ study, onOpen }) {
           <img
             src={study.coverImage}
             alt={study.title}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
@@ -29,20 +32,44 @@ export default function CaseStudyCard({ study, onOpen }) {
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <p className="text-xs uppercase tracking-[0.3em] text-red-400">{study.industry}</p>
           <h3 className="mt-2 text-xl font-semibold text-white">{study.title}</h3>
+          <p className="mt-2 text-sm font-semibold text-red-200">{study.results?.[0]}</p>
         </div>
       </div>
 
       <div className="p-6">
         <p className="text-sm leading-7 text-gray-300">{study.summary}</p>
 
+        <div className="mt-5 grid gap-3 rounded-[1.25rem] border border-white/10 bg-black/20 p-4 sm:grid-cols-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gray-400">Client</p>
+            <p className="mt-1 text-sm text-white">{study.client}</p>
+          </div>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gray-400">Timeline</p>
+            <p className="mt-1 flex items-center gap-2 text-sm text-gray-300">
+              <Clock size={14} className="text-red-300" />
+              {study.timeline}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {study.services?.slice(0, 3).map((service) => (
+            <span key={service} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-gray-300">
+              {service}
+            </span>
+          ))}
+        </div>
+
         <div className="mt-5 flex items-center justify-between">
-          <span className="text-sm font-medium text-red-400">{study.title.split("for ")[1] || study.client || "Premium Case Study"}</span>
+          <span className="text-sm font-medium text-red-400">View Growth Story</span>
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={() => onOpen(study)}
-            className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
           >
-            Read Case Study
+            Read
+            <ArrowUpRight size={16} />
           </motion.button>
         </div>
       </div>

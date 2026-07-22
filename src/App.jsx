@@ -1,40 +1,44 @@
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Services from "./components/Services";
-import Portfolio from "./components/Portfolio";
-import CaseStudies from "./components/CaseStudies";
-import Process from "./components/Process";
-import Clients from "./components/Clients";
-import Platforms from "./components/Platforms";
-import Testimonials from "./components/Testimonials";
-import Results from "./components/Results";
-import Founder from "./components/Founder";
-import FAQ from "./components/FAQ";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import ScrollToTop from "./components/ScrollToTop";
+
+const AboutPage = lazy(() => import("./pages/About"));
+const ServicesPage = lazy(() => import("./pages/Services"));
+const PortfolioPage = lazy(() => import("./pages/Portfolio"));
+const CaseStudiesPage = lazy(() => import("./pages/CaseStudies"));
+const ContactPage = lazy(() => import("./pages/Contact"));
+
+function RouteLoader() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#080808] px-4 text-center text-sm font-semibold uppercase tracking-[0.3em] text-red-300">
+      Pixel Prodigy
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <>
+    <BrowserRouter>
+      <ScrollToTop />
       <Navbar />
 
       <main className="bg-[#080808] text-white">
-        <Hero />
-        <About />
-        <Services />
-        <Portfolio />
-        <CaseStudies />
-        <Process />
-        <Clients />
-        <Platforms />
-        <Testimonials />
-        <Results />
-        <Founder />
-        <FAQ />
-        <Contact />
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/case-studies" element={<CaseStudiesPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+          </Routes>
+        </Suspense>
+
         <Footer />
       </main>
-    </>
+    </BrowserRouter>
   );
 }

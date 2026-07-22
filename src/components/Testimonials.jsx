@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import testimonials from "../data/testimonials";
 import TestimonialCarousel from "./TestimonialCarousel";
 
-export default function Testimonials() {
+export default function Testimonials({ ctaLabel, ctaHref = "/case-studies" }) {
   return (
     <section id="testimonials" className="relative overflow-hidden bg-[#080808] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.18),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.06),_transparent_24%)]" />
@@ -28,6 +29,23 @@ export default function Testimonials() {
         </motion.div>
 
         <TestimonialCarousel testimonials={testimonials} />
+
+        {ctaLabel && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="mt-10 flex justify-center"
+          >
+            <Link
+              to={ctaHref}
+              className="rounded-full border border-white/15 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
+            >
+              {ctaLabel}
+            </Link>
+          </motion.div>
+        )}
       </div>
     </section>
   );

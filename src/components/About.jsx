@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import FeatureCard from "./FeatureCard";
 import StatsCounter from "./StatsCounter";
+import collage1 from "../assets/images/collage-1.png";
+import collage2 from "../assets/images/collage-2.png";
+import instagramPost from "../assets/images/Instagram-post1.png";
 
 const features = [
   {
@@ -38,50 +41,72 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
+          className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start"
         >
-          <div className="relative">
-            <div className="rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-6 lg:p-8">
-              <div className="relative min-h-[360px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/10 via-[#111111] to-black/90 p-6 sm:min-h-[420px]">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_rgba(239,68,68,0.24),_transparent_35%),radial-gradient(circle_at_80%_80%,_rgba(255,255,255,0.08),_transparent_25%)]" />
+          <div className="relative flex justify-center lg:justify-start">
+            <div className="relative mx-auto w-full max-w-[520px] min-h-[620px] overflow-visible rounded-[3rem] border border-white/10 bg-[#09090b]/80 p-5 shadow-[0_40px_120px_rgba(239,68,68,0.18)] backdrop-blur-xl sm:p-6 lg:p-8">
+              <div className="absolute inset-0 rounded-[3rem] border border-red-500/10 bg-red-500/5 opacity-10 blur-xl" />
+              <div className="absolute -left-6 -top-6 h-28 w-28 rounded-full bg-red-500/10 blur-3xl" />
+              <div className="absolute -right-6 bottom-10 h-32 w-32 rounded-full bg-white/5 blur-2xl" />
 
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.7 }}
-                  className="absolute left-6 top-6 h-28 w-28 rounded-[2rem] border border-white/15 bg-gradient-to-br from-red-500/35 to-transparent shadow-[0_16px_40px_rgba(239,68,68,0.2)]"
+              <motion.div
+                initial={{ opacity: 0, y: -12, scale: 0.98 }}
+                animate={{ y: [0, -10, 0], scale: 1 }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+                className="absolute left-4 top-6 w-[72%] aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-white/15 bg-white/5 shadow-2xl transition-transform duration-500 hover:scale-[1.01]"
+              >
+                <img
+                  src={collage1}
+                  alt="Main showcase"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full object-cover"
                 />
+              </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.7, delay: 0.1 }}
-                  className="absolute bottom-7 right-6 h-40 w-24 rounded-[1.5rem] border border-white/10 bg-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.25)] backdrop-blur-xl"
+              <motion.div
+                initial={{ opacity: 0, y: 10, x: -8 }}
+                animate={{ y: [0, 10, 0], x: [0, -5, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.15 }}
+                className="absolute left-[5%] top-[55%] z-20 w-[34%] aspect-[9/16] overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-[0_30px_90px_rgba(0,0,0,0.24)] backdrop-blur-2xl transition-transform duration-300 hover:scale-105"
+                style={{ rotate: "-5deg" }}
+              >
+                <img
+                  src={instagramPost}
+                  alt="Instagram preview"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full rounded-[1.75rem] object-cover"
                 />
+              </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.7, delay: 0.15 }}
-                  className="absolute right-8 top-16 h-24 w-24 rounded-full border border-white/10 bg-white/[0.06]"
+              <motion.div
+                initial={{ opacity: 0, y: 0 }}
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.25 }}
+                className="absolute right-4 bottom-8 z-20 w-[42%] aspect-square overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 shadow-[0_25px_80px_rgba(239,68,68,0.18)] transition-transform duration-300 hover:scale-105"
+                style={{ rotate: "6deg" }}
+              >
+                <img
+                  src={collage2}
+                  alt="Secondary highlight"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full object-cover"
                 />
+              </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.7, delay: 0.2 }}
-                  className="absolute bottom-10 left-10 max-w-[220px] rounded-[1.25rem] border border-white/15 bg-black/40 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.25)] backdrop-blur-xl"
-                >
-                  <p className="text-xs uppercase tracking-[0.3em] text-red-400">Premium Studio</p>
-                  <p className="mt-2 text-sm leading-6 text-gray-200">
-                    Strategy, storytelling, and growth systems built for modern brands.
-                  </p>
-                </motion.div>
-              </div>
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.8, delay: 0.25 }}
+                className="absolute right-4 top-4 z-30 h-[220px] w-[220px] rounded-xl border border-white/15 bg-black/70 p-4 shadow-[0_25px_80px_rgba(0,0,0,0.28)] backdrop-blur-2xl"
+              >
+                <div className="text-red-300">★★★★★</div>
+                <div className="mt-3 text-3xl font-black text-white">150+</div>
+                <p className="mt-2 text-sm leading-6 text-gray-300">Projects Delivered</p>
+              </motion.div>
             </div>
           </div>
 
@@ -131,7 +156,7 @@ export default function About() {
             </motion.div>
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {features.map((feature, index) => (
+              {features.map((feature) => (
                 <FeatureCard
                   key={feature.title}
                   icon={feature.icon}

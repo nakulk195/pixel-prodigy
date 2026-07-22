@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 import navigation from "../data/navigation";
@@ -33,29 +34,35 @@ export default function Navbar() {
 
         <div className="h-20 flex justify-between items-center">
 
-          <img
-            src={logo}
-            alt="Pixel Prodigy"
-            className="h-16 md:h-20 w-auto"
-          />
+          <Link to="/" aria-label="Pixel Prodigy home">
+            <img
+              src={logo}
+              alt="Pixel Prodigy"
+              className="h-16 md:h-20 w-auto"
+            />
+          </Link>
 
           <div className="hidden md:flex gap-10">
 
             {navigation.map((item) => (
-              <a
+              <NavLink
                 key={item.id}
-                href={item.href}
-                className="text-white hover:text-red-500 duration-300"
+                to={item.href}
+                className={({ isActive }) =>
+                  `text-white duration-300 hover:text-red-500 ${
+                    isActive ? "text-red-500" : ""
+                  }`
+                }
               >
                 {item.title}
-              </a>
+              </NavLink>
             ))}
 
           </div>
 
-          <button className="hidden md:block bg-red-500 hover:bg-red-600 px-6 py-3 rounded-full text-white transition-all">
+          <Link to="/contact" className="hidden md:block bg-red-500 hover:bg-red-600 px-6 py-3 rounded-full text-white transition-all">
             Let's Talk
-          </button>
+          </Link>
 
           <button
             onClick={() => setOpen(!open)}
@@ -73,13 +80,18 @@ export default function Navbar() {
         <div className="md:hidden bg-black/95 backdrop-blur-lg">
 
           {navigation.map((item)=>(
-            <a
+            <NavLink
               key={item.id}
-              href={item.href}
-              className="block text-center py-5 text-white border-b border-white/10"
+              to={item.href}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                `block border-b border-white/10 py-5 text-center text-white ${
+                  isActive ? "text-red-500" : ""
+                }`
+              }
             >
               {item.title}
-            </a>
+            </NavLink>
           ))}
 
         </div>

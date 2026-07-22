@@ -2,11 +2,11 @@ const footerData = {
   description:
     "Pixel Prodigy is a premium digital growth studio crafting bold brands, conversion-focused websites, and performance-driven campaigns for ambitious businesses.",
   quickLinks: [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Portfolio", href: "#portfolio" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Contact", href: "/contact" },
   ],
   services: [
     "Social Media Marketing",
