@@ -12,7 +12,7 @@ import {
   Target,
 } from "lucide-react";
 import Services from "../components/Services";
-import collage1 from "../assets/images/collage-1.png";
+import collage1 from "../assets/images/Food & Hospitality/2.png";
 
 const outcomes = [
   {

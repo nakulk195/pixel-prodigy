@@ -1,7 +1,7 @@
-import Collage1 from "../assets/images/collage-1.png";
-import Collage2 from "../assets/images/collage-2.png";
-import Collage3 from "../assets/images/collage-3.png";
-import InstagramPost from "../assets/images/Instagram-post1.png";
+import Collage1 from "../assets/images/Food & Hospitality/1.png";
+import Collage2 from "../assets/images/Fashion & Lifestyle/1.png";
+import Collage3 from "../assets/images/Fashion & Lifestyle/2.png";
+import InstagramPost from "../assets/images/Beauty & Wellness/1.png";
 
 const caseStudies = [
   {

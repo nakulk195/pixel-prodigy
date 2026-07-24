@@ -68,7 +68,7 @@ export default function Footer() {
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-zinc-200 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:text-cyan-300"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-zinc-200 transition duration-300 hover:-translate-y-1 hover:border-red-400/60 hover:text-red-300"
                       aria-label={item.label}
                     >
                       <Icon className="h-4 w-4" />
@@ -83,7 +83,7 @@ export default function Footer() {
               <ul className="space-y-3 text-sm text-zinc-300">
                 {footerData.quickLinks.map((link) => (
                   <li key={link.label}>
-                    <Link to={link.href} className="transition hover:text-cyan-300">
+                    <Link to={link.href} className="transition hover:text-red-300">
                       {link.label}
                     </Link>
                   </li>
@@ -105,7 +105,7 @@ export default function Footer() {
               <ul className="space-y-4 text-sm text-zinc-300">
                 <li>
                   <p className="mb-1 text-xs uppercase tracking-[0.25em] text-zinc-500">Email</p>
-                  <a href={`mailto:${footerData.contact.email}`} className="flex items-center gap-2 transition hover:text-cyan-300">
+                  <a href={`mailto:${footerData.contact.email}`} className="flex items-center gap-2 transition hover:text-red-300">
                     <AtSign size={16} />
                     <span>{footerData.contact.email}</span>
                   </a>
@@ -125,10 +125,10 @@ export default function Footer() {
           <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-6 text-sm text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
             <p>Copyright © 2026 Pixel Prodigy</p>
             <div className="flex flex-wrap items-center gap-5">
-              <a href="#" className="transition hover:text-cyan-300">
+              <a href="#" className="transition hover:text-red-300">
                 Privacy Policy
               </a>
-              <a href="#" className="transition hover:text-cyan-300">
+              <a href="#" className="transition hover:text-red-300">
                 Terms & Conditions
               </a>
             </div>
@@ -138,7 +138,7 @@ export default function Footer() {
 
       <button
         onClick={scrollToTop}
-        className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-500/15 text-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.25)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-cyan-500/25"
+        className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-red-400/40 bg-red-500/15 text-red-300 shadow-[0_0_25px_rgba(255,48,64,0.25)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-red-500/25"
         aria-label="Back to top"
       >
         <ArrowUp size={18} />

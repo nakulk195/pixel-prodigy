@@ -4,7 +4,7 @@ import { ArrowRight, BarChart3, BriefcaseBusiness, MessageSquareText, Rocket, Tr
 import CaseStudies from "../components/CaseStudies";
 import Results from "../components/Results";
 import Testimonials from "../components/Testimonials";
-import collage1 from "../assets/images/collage-1.png";
+import collage1 from "../assets/images/Food & Hospitality/3.png";
 
 const growthMetrics = [
   {

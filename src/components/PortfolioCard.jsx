@@ -10,7 +10,7 @@ export default function PortfolioCard({ project, onOpen }) {
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: 0.45 }}
       whileHover={{ y: -8, scale: 1.01 }}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+      className="group glass-panel flex h-full flex-col overflow-hidden rounded-[1.5rem] transition-shadow duration-300 hover:shadow-[0_26px_90px_rgba(255,48,64,0.14)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         {project.image ? (
@@ -28,7 +28,7 @@ export default function PortfolioCard({ project, onOpen }) {
         )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-        <div className="absolute inset-0 bg-red-500/10 opacity-0 transition duration-300 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,48,64,0.28),transparent_44%)] opacity-0 transition duration-300 group-hover:opacity-100" />
 
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <p className="text-xs uppercase tracking-[0.3em] text-red-400">{project.category}</p>
@@ -64,10 +64,10 @@ export default function PortfolioCard({ project, onOpen }) {
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={() => onOpen(project)}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
+            className="group/btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition duration-300 hover:border-red-400/50 hover:bg-red-500/10"
           >
             Open
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={16} className="transition group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </motion.button>
         </div>
       </div>

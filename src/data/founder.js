@@ -1,3 +1,5 @@
+import sakshiImage from "../assets/images/Owner_Image/sakshi-siroya1.png";
+
 const founder = {
   name: "Sakshi Siroya",
   role: "Founder, Pixel Prodigy",
@@ -16,7 +18,7 @@ const founder = {
     { label: "Instagram", href: "https://www.instagram.com" },
     { label: "Email", href: "mailto:hello@pixelprodigy.com" }
   ],
-  image: "/src/assets/images/sakshi-siroya1.png"
+  image: sakshiImage
 };
 
 export default founder;

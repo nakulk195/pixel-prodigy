@@ -7,6 +7,7 @@ export default function Founder() {
   return (
     <section id="founder" className="relative overflow-hidden bg-[#080808] px-6 py-20 md:px-10 md:py-24 xl:px-24 xl:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(239,68,68,0.16),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.05),_transparent_24%)]" />
+      <div className="absolute left-1/2 top-0 h-px w-[min(88rem,90vw)] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.03)_0%,transparent_30%,transparent_70%,rgba(255,255,255,0.025)_100%)]" />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -18,7 +19,7 @@ export default function Founder() {
           className="relative"
         >
           <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-red-500/20 via-transparent to-white/10 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/8 p-3 shadow-[0_25px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl">
+          <div className="glass-panel relative overflow-hidden rounded-[2rem] p-3">
             <img
               src={founder.image}
               alt={founder.name}
@@ -34,7 +35,7 @@ export default function Founder() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="rounded-[2rem] border border-white/10 bg-white/8 p-8 shadow-[0_25px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl sm:p-10"
+          className="glass-panel rounded-[2rem] p-8 sm:p-10"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-red-500">
             Meet the Founder

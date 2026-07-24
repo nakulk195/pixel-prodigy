@@ -17,12 +17,12 @@ export default function ServiceCard({
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: index * 0.08 }}
       whileHover={{ y: -8, scale: 1.01 }}
-      className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+      className="group glass-panel relative overflow-hidden rounded-[1.5rem] p-6 transition-shadow duration-300 hover:shadow-[0_26px_90px_rgba(255,48,64,0.14)]"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
 
       <div className="relative z-10 flex h-full flex-col">
-        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-red-500/30 bg-red-500/10 text-red-400">
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-red-500/30 bg-red-500/10 text-red-300 shadow-[0_0_28px_rgba(255,48,64,0.12)]">
           <Icon size={20} />
         </div>
 
@@ -43,7 +43,7 @@ export default function ServiceCard({
         )}
 
         {(platforms || outcome) && (
-          <div className="mt-5 space-y-3 rounded-[1.25rem] border border-white/10 bg-black/20 p-4">
+          <div className="mt-5 space-y-3 rounded-[1.25rem] border border-white/10 bg-black/25 p-4">
             {platforms && (
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-red-300">

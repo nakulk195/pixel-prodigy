@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import FeatureCard from "./FeatureCard";
 import StatsCounter from "./StatsCounter";
-import collage1 from "../assets/images/collage-1.png";
-import collage2 from "../assets/images/collage-2.png";
-import instagramPost from "../assets/images/Instagram-post1.png";
+import collage1 from "../assets/images/Food & Hospitality/1.png";
+import collage2 from "../assets/images/Fashion & Lifestyle/1.png";
+import instagramPost from "../assets/images/Beauty & Wellness/1.png";
 
 const features = [
   {

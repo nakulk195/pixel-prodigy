@@ -37,7 +37,7 @@ export default function Clients({ showClients = true, showIndustries = true }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-16 overflow-hidden rounded-[2rem] border border-white/10 bg-white/6 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:p-6"
+            className="glass-panel mt-16 overflow-hidden rounded-[2rem] p-4 sm:p-6"
           >
             <div className="marquee-group relative flex overflow-hidden">
               <div className="marquee-track flex w-max items-center gap-4 py-2">

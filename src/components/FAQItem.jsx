@@ -8,7 +8,7 @@ export default function FAQItem({ item, isOpen, onToggle }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45 }}
-      className="rounded-[1.5rem] border border-white/10 bg-white/8 shadow-[0_20px_60px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+      className="glass-panel overflow-hidden rounded-[1.5rem]"
     >
       <button
         type="button"
